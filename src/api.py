@@ -1,10 +1,11 @@
 import logging
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from src.config import LOG_LEVEL
 
 from src.predict import predict_virus
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=LOG_LEVEL.upper())
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title='Mouse Viral Study API')

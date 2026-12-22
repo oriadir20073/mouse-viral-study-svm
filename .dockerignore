@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+
+# Git/ GitHub
+.git
+.gitignore
+
+# PyCharm
+.idea/
+
+# Environment Variables
+README.md
+data/
+.env
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+
