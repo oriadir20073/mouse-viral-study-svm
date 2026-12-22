@@ -1,51 +1,70 @@
-# ml-production-project
+# Mouse Viral Study — SVM Classification API
 
-# Mouse Viral Study - SVM Classifier
-
-A clean, modular Python machine learning project that predicts virus presence (`0` = No Virus, `1` = Virus Present) based on two medication dosages (`Med_1_mL`, `Med_2_mL`) using a Support Vector Machine (SVM) model.
+End-to-end machine learning project that predicts the presence of a virus based on two medication dosages (`med_1_ml`, `med_2_ml`), built with a modular Python structure, FastAPI, Pydantic validation, structured logging, and Docker.
 
 ## Project Structure
 
 ```text
-├── data/
-│   └── raw/
-│       └── mouse_viral_study.csv
-├── models/
-│   └── svm_model.pkl
+ml-production-project/
+├── data/               # Dataset
+├── models/             # Trained SVM model artifact
 ├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── data_loader.py
-│   ├── train.py
-│   └── predict.py
-├── .gitignore
-├── requirements.txt
-└── README.md
+│   ├── config.py       # Paths and configuration
+│   ├── data_loader.py  # Data loading utilities
+│   ├── train.py        # Model training script
+│   ├── predict.py      # Inference logic & CLI
+│   └── api.py          # FastAPI server with Pydantic validation & logging
+├── Dockerfile
+└── requirements.txt
 ```
 
-## Setup
+## Setup & Local Usage
 
-1. Create and activate a virtual environment:
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\activate
-   ```
-
-2. Install the required dependencies:
-   ```powershell
+1. **Install dependencies:**
+   ```bash
    pip install -r requirements.txt
    ```
 
-## Usage
+2. **Train the model:**
+   ```bash
+   python -m src.train
+   ```
 
-### Train the Model
-Trains the SVM classifier, evaluates accuracy on a test split, retrains on the full dataset if accuracy > 90%, and saves the model to `models/svm_model.pkl`:
-```powershell
-python -m src.train
+3. **Run the FastAPI server:**
+   ```bash
+   uvicorn src.api:app --reload
+   ```
+   Interactive API docs (Swagger UI) will be available at: `http://127.0.0.1:8000/docs`
+
+## Running with Docker
+
+1. **Build the image:**
+   ```bash
+   docker build -t mouse-viral-api .
+   ```
+
+2. **Run the container:**
+   ```bash
+   docker run -p 8000:8000 mouse-viral-api
+   ```
+
+## API Endpoints
+
+* `GET /health` — Health check (`{"status": "ok"}`).
+* `POST /predict` — Predicts virus presence from medication dosages (both values must be `>= 0`).
+
+**Example Request:**
+```json
+{
+  "med_1_ml": 6.0,
+  "med_2_ml": 7.0
+}
 ```
 
-### Run Predictions
-Loads the saved model and predicts virus presence for new medication dosages via CLI arguments:
-```powershell
-python -m src.predict --med1 6.5 --med2 8.5
+**Example Response:**
+```json
+{
+  "value": 0,
+  "message": "Virus Present prediction is Negative"
+}
 ```
