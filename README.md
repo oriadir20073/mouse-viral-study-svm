@@ -1,6 +1,9 @@
 # Mouse Viral Study — SVM Classification API
 
-End-to-end machine learning project that predicts the presence of a virus based on two medication dosages (`med_1_ml`, `med_2_ml`), built with a modular Python structure, FastAPI, Pydantic validation, structured logging, and Docker.
+![CI](https://github.com/oriadir20073/mouse-viral-study-svm/actions/workflows/ci.yml/badge.svg)
+
+End-to-end machine learning project that predicts the presence of a virus based on two medication dosages (`med_1_ml`,
+`med_2_ml`), built with a modular Python structure, FastAPI, Pydantic validation, structured logging, and Docker.
 
 ## Project Structure
 
@@ -54,6 +57,7 @@ ml-production-project/
 * `POST /predict` — Predicts virus presence from medication dosages (both values must be `>= 0`).
 
 **Example Request:**
+
 ```json
 {
   "med_1_ml": 6.0,
@@ -62,9 +66,19 @@ ml-production-project/
 ```
 
 **Example Response:**
+
 ```json
 {
   "value": 0,
   "message": "Virus Present prediction is Negative"
 }
 ```
+
+## Running Tests
+
+Automated API tests are written with `pytest` and run automatically on every push via GitHub Actions.
+
+To run the test suite locally:
+
+```bash
+python -m pytest
